@@ -3,9 +3,7 @@ private static int toInteger(String s) {
 	try {
 		ret = Integer.parseInt(s);
 	} catch (Exception e) {
-		if (verbose) {
-			e.printStackTrace();
-		}
+		e.printStackTrace();
 	}
 	return ret;
 }
