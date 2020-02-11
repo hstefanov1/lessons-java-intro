@@ -1,18 +1,35 @@
 public class ConsoleReader {
-
-	private final Scanner reader = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
 
 	public int readNumber(String msg) {
-		Integer num = null;
-		while (num == null) {
+		System.out.print(msg + " ");
+		Integer num;
+		do {
 			try {
-				System.out.print(msg + " ");
-				num = this.reader.nextInt();
+				num = scanner.nextInt();
 			} catch (Exception e) {
-				this.reader.next();
+				scanner.next();
+				num = null;
 			}
-		}
+		} while (num == null);
+
 		return num;
+	}
+
+	public String readString(String msg) {
+		System.out.print(msg + " ");
+		String str;
+		do {
+			try {
+				str = scanner.nextLine();
+			} catch (Exception e) {
+				scanner.next();
+				str = null;
+			}
+		} while (str == null || "".equals(str));
+
+		return str;
+
 	}
 
 	public void pressAnyKeyToContinue() {
