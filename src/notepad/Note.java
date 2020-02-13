@@ -21,6 +21,6 @@ public class Note {
 
 	@Override
 	public String toString() {
-		return this.id + ": " + this.description;
+		return "[" + this.id + "] " + this.description;
 	}
 }

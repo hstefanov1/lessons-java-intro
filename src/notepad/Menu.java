@@ -1,11 +1,13 @@
 package notepad;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
 import notepad.metadata.Reader;
 import notepad.metadata.Writer;
-import notepad.utils.Utils;
 
 public class Menu {
 	// Options
@@ -21,6 +23,9 @@ public class Menu {
 	private List<Note> listNotes = new ArrayList<>();
 
 	public void show() {
+		// Load all notes from file
+		loadNotes();
+
 		// Show menu
 		int option;
 		do {
@@ -82,7 +87,16 @@ public class Menu {
 
 		// Deleting a note
 		int id = consoleReader.readNumber("Note ID: ");
-		if (Utils.containsId(listNotes, id)) {
+		boolean contains = false;
+		if (listNotes.size() > 0) {
+			for (int i = 0; i < listNotes.size(); i++) {
+				if (id == listNotes.get(i).getId()) {
+					contains = true;
+					break;
+				}
+			}
+		}
+		if (contains) {
 			for (int i = 0; i < listNotes.size(); i++) {
 				Note note = listNotes.get(i);
 				if (note.getId() == id) {
@@ -97,4 +111,18 @@ public class Menu {
 		}
 	}
 
+	private void loadNotes() {
+		File f = new File("Notes.txt");
+		if (f.exists() && f.isFile()) {
+			try {
+				List<String> lines = Files.readAllLines(f.toPath());
+				for (int i = 0; i < lines.size(); i++) {
+					Note note = new Note(lines.get(i));
+					listNotes.add(note);
+				}
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
 }
