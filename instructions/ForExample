@@ -1,9 +1,0 @@
-public class ForExample {
-	public static void main(String[] args) {
-		int start = 0;
-		int end = 10;
-		for (int i = start; i < end; i++) {
-			System.out.println("Value of i: " + i);
-		}
-	}
-}
